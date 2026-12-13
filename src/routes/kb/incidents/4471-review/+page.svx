@@ -1,0 +1,30 @@
+---
+title: "Two date bugs behind ticket 4471"
+owner: support desk
+status: reviewed
+reviewed: "2026-12-13"
+signature: v1.eyJzdWIiOiI2OTQ5IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTcxODk0MzMsImV4cCI6MTc5NzI3NTgzM30.FWZ4JIkO-5N2nH39WImWXqctiiqQwKWnYRhXDy8fIqQ
+---
+
+<script>
+export let signature;
+import CauseTable from '#lib/kb/CauseTable.svelte';
+import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+## Split the ticket by cause
+
+The shared parser reads month first for tenants whose locale uses day first. A separate booking-v3 form displays a month-first hint while its parser reads the tenant's day-first input. Fixing either path leaves the other bug reproducible.
+
+<CauseTable ticket={4471} />
+
+Count each report ID once. Use the tenant locale, form version and reporting channel to identify the cause. Browser intake tags and the subject line alone can combine different failures. Keep reports described as one-day moves under the cause computed for their tenant.
+
+## Check the intake history
+
+<QueueTimeline ticket={4471} />
+
+Verify both paths with an ambiguous day and month after each fix. Check a month-first tenant as a control.
+
+<RenderStamp {signature} />
