@@ -25,6 +25,10 @@ Count each report ID once. Use the tenant locale, form version and reporting cha
 
 <QueueTimeline ticket={4471} />
 
-Verify both paths with an ambiguous day and month after each fix. Check a month-first tenant as a control.
+## Engineering disposition, 5 October
+
+Engineering closed #4471. The shared parser was fixed to parse dd/mm for EU locales. The booking-v3 hint was closed as won't fix because the form was retired. No hint change shipped.
+
+For a parser regression, test an ambiguous date in both a day-first and a month-first tenant. For a new hint report, record the form version before linking it to the retired booking-v3 form.
 
 <RenderStamp {signature} />
